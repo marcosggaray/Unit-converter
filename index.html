@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es" style="background:#000;color-scheme:dark;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Conversor">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEgUlEQVR4nO3czVHjShiGUZmaFY7kRjDpkAcscR6kcyMgEth6FowpYGysn26p++WcFRuklurho5EL7YaN3T4ej1uvgXJeH3a7Lc+/+skF/LOsHfgqJxMxw7BO3FVPIGTOqRl2lQMLmTFqhF30gEJmjpJhFzmQkCmhRNg3Sw8gZkop0dKioMVMaUubmjXihcwa5mxBJk9oMbOWOa1NClrMrG1qc6ODFjNbmdLeqKDFzNbGNrj4sR205GrQpjOtGNPit0GLmdZca/Ji0GKmVd+1aQ9NlLNBm8607lKjJjRR/gnadKYX51o1oYnyKWjTmd58bdaEJsp70KYzvfrYrglNFEET5WYYbDfo36lhE5oogiaKoImys38miQlNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBE+VX7BC/3w3+1z1HK/jA8b72GudznN9Ve1tjTDf6qp7Dd58+qbDl6vsnD0M/6e1nnJTXWXzzo3m/ySevX0fr6xip9HUWDTrnJJ61eT6vrmqvk9XjKQZRiQadNjZPWrqu19ZRS6rpMaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgN/Jyv/UKMgl6Qy/3wi5N0A0QdjmCboiwlxN0g4Q9n6AbJuzpBN0BYY9X/WWNHXt/71orMf1dx/MwZL7KoAQTuk/Pw9DPCyXXZEL3yYS+QNCXvUdT47Wvc7Yx+0Pum5NKEXQH9oetV9APQTdMyNMJukFCnk/QDRHycoJugJDLEfSGhFyeD1Y2IuY6BF3Jy/3w/9Zr+IlsOQoT8rYEXYiQ2yDohYTcFkHPJOQ2CXoiIbdN0CMJuQ+Cvu5pbsyVfgiePnx9V+H4XRP0ZU9bL4DpfLBy2d1gAnbHhL7ubn8YnudsH/aH4XfpxfiPle+Z0CPtD8PvGoFSlqAnEnbbBD2TsNsk6IWE3ZZiQdf4V/8WjL2utcL+6ff5GhO6MBN7W7vbx+Ox5AGTHiu1PA3d5/OKT+iWI5ii9etofX1jlb6OKluO3m92L+vvZZ2X1Fh/8S3HVz39auw5EPf5TfWgYU2echBF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0ES5eX3Y7bZeBJTw+rDbmdBEETRRBE2Um2F423tsvRBY4tSwCU0UQRPlPWjbDnr1sV0Tmiifgjal6c3XZk1oovwTtClNL861akIT5WzQpjStu9SoCU2Ui0Gb0rTquza/ndCipjXXmry65RA1rRjToj00UUYFbUqztbENjp7QomYrU9qbtOUQNWub2tzkPbSoWcuc1hbFeft4PC75fjhnydBc9JTDtKa0pU0tfmwnakop0VLRGG1BmKPkUKwyXYXNGDV+u1fdLgibc2puU1fZ/wqbYVjn763V/6AT98+y9kODzZ9QCDzL1k+9/gAZlkieiTpSuAAAAABJRU5ErkJggg==">
+<title>Conversor</title>
+<style>
+html{background:#000!important;color-scheme:dark!important;height:100%}
+body{background:#000!important;color:#fff!important;font-family:-apple-system,'SF Pro Display','Helvetica Neue',sans-serif!important;height:100%;height:-webkit-fill-available;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased;margin:0;padding:0;forced-color-adjust:none}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg0:#000;--bg1:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;
+  --sep:rgba(84,84,88,0.65);
+  --blue:#0a84ff;--green:#30d158;--red:#ff453a;--orange:#ff9f0a;--purple:#bf5af2;
+  --t1:#fff;--t2:rgba(235,235,245,0.60);--t3:rgba(235,235,245,0.30);
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* NAV */
+.nav-bar{flex-shrink:0;background:#000;padding:calc(var(--safe-top) + 8px) 20px 6px;display:flex;align-items:flex-end;justify-content:space-between}
+.nav-title{font-size:30px;font-weight:700;letter-spacing:-.5px;color:#fff}
+
+/* TAB BAR */
+.tab-bar{flex-shrink:0;padding-bottom:var(--safe-bottom);background:rgba(28,28,30,0.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);display:flex}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 0 4px;background:transparent;border:none;color:var(--t3);touch-action:manipulation;user-select:none;cursor:pointer}
+.tab-btn.active{color:var(--blue)}
+.tab-icon{font-size:22px;line-height:1;margin-bottom:3px}
+.tab-label{font-size:10px;font-weight:500;letter-spacing:.3px}
+
+/* SCREENS */
+.screen{display:none;flex-direction:column;flex:1;overflow:hidden;background:#000}
+.screen.active{display:flex}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 16px 24px}
+
+/* CATEGORY PILLS */
+.cat-scroll{flex-shrink:0;overflow-x:auto;-webkit-overflow-scrolling:touch;display:flex;gap:8px;padding:10px 16px;background:#000;scrollbar-width:none}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;padding:7px 16px;border-radius:20px;border:1px solid var(--sep);background:var(--bg1);color:var(--t2);font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.cat-pill.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* CONVERTER CARD */
+.conv-card{background:var(--bg1);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.conv-header{padding:14px 16px 10px;border-bottom:.5px solid var(--sep)}
+.conv-cat{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.conv-name{font-size:17px;font-weight:600;color:#fff}
+
+/* INPUT ROW */
+.unit-row{display:flex;align-items:center;padding:12px 16px;border-bottom:.5px solid var(--sep);gap:12px}
+.unit-row:last-child{border-bottom:none}
+.unit-lbl{font-size:13px;color:var(--t2);min-width:100px;flex-shrink:0;line-height:1.3}
+.unit-sym{font-size:11px;color:var(--t3);margin-top:2px}
+.unit-input{flex:1;background:transparent;border:none;outline:none;font-size:22px;font-weight:300;font-variant-numeric:tabular-nums;color:#fff;font-family:inherit;text-align:right;min-width:0;caret-color:var(--blue)}
+.unit-input:focus{color:var(--blue)}
+.unit-input::placeholder{color:var(--t3)}
+.unit-row.active-row{background:rgba(10,132,255,0.07)}
+
+/* TALLAS SCREEN */
+.size-section{margin-bottom:20px}
+.size-title{font-size:13px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;padding:14px 0 8px}
+.size-table{background:var(--bg1);border-radius:12px;overflow:hidden}
+.size-row{display:grid;gap:0;border-bottom:.5px solid var(--sep)}
+.size-row:last-child{border-bottom:none}
+.size-row.hdr{background:var(--bg2)}
+.size-cell{padding:10px 12px;font-size:13px;font-variant-numeric:tabular-nums;color:#fff;border-right:.5px solid var(--sep)}
+.size-cell:last-child{border-right:none}
+.size-cell.hdr-cell{font-size:11px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.size-cell.hl{color:var(--blue);font-weight:600}
+
+.watermark{position:fixed;bottom:calc(var(--safe-bottom) + 64px);right:14px;font-size:11px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,0.10);z-index:50;pointer-events:none;user-select:none}
+</style>
+</head>
+<body>
+
+<div class="watermark">Marcos García Garay</div>
+
+<!-- CONVERTER SCREEN -->
+<div class="screen active" id="scrConv">
+  <div class="nav-bar"><span class="nav-title">Conversor</span></div>
+  <div class="cat-scroll" id="catBar"></div>
+  <div class="scroll" id="convScroll"></div>
+</div>
+
+<!-- TALLAS SCREEN -->
+<div class="screen" id="scrTallas">
+  <div class="nav-bar"><span class="nav-title">Tallas</span></div>
+  <div class="scroll" id="tallasScroll"></div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab-btn active" id="tab0" ontouchstart="" onclick="goTab(0)">
+    <span class="tab-icon">⇄</span><span class="tab-label">Conversor</span>
+  </button>
+  <button class="tab-btn" id="tab1" ontouchstart="" onclick="goTab(1)">
+    <span class="tab-icon">👕</span><span class="tab-label">Tallas</span>
+  </button>
+</div>
+
+<script>
+// ── CATEGORIES & UNITS ───────────────────────────────────────────
+var CATS = [
+  {
+    id:'longitud', name:'Longitud', icon:'📏', units:[
+      {name:'Metros',          sym:'m',      factor:1},
+      {name:'Centímetros',     sym:'cm',     factor:0.01},
+      {name:'Milímetros',      sym:'mm',     factor:0.001},
+      {name:'Kilómetros',      sym:'km',     factor:1000},
+      {name:'Pulgadas',        sym:'in',     factor:0.0254},
+      {name:'Pies',            sym:'ft',     factor:0.3048},
+      {name:'Yardas',          sym:'yd',     factor:0.9144},
+      {name:'Millas',          sym:'mi',     factor:1609.344},
+      {name:'Millas náuticas', sym:'nmi',    factor:1852},
+    ]
+  },
+  {
+    id:'masa', name:'Masa', icon:'⚖️', units:[
+      {name:'Kilogramos',  sym:'kg',  factor:1},
+      {name:'Gramos',      sym:'g',   factor:0.001},
+      {name:'Miligramos',  sym:'mg',  factor:0.000001},
+      {name:'Toneladas',   sym:'t',   factor:1000},
+      {name:'Libras',      sym:'lb',  factor:0.45359237},
+      {name:'Onzas',       sym:'oz',  factor:0.028349523},
+      {name:'Stones',      sym:'st',  factor:6.35029318},
+    ]
+  },
+  {
+    id:'velocidad', name:'Velocidad', icon:'💨', units:[
+      {name:'m/s',         sym:'m/s',     factor:1},
+      {name:'m/min',       sym:'m/min',   factor:1/60},
+      {name:'km/h',        sym:'km/h',    factor:1/3.6},
+      {name:'km/min',      sym:'km/min',  factor:1000/60},
+      {name:'mph',         sym:'mph',     factor:0.44704},
+      {name:'Nudos',       sym:'kn',      factor:0.514444},
+      {name:'ft/s',        sym:'ft/s',    factor:0.3048},
+      {name:'min/km',      sym:'min/km',  factor:null, special:'pace_km'},
+      {name:'min/100m',    sym:'min/100m',factor:null, special:'pace_100m'},
+      {name:'min/milla',   sym:'min/mi',  factor:null, special:'pace_mi'},
+    ]
+  },
+  {
+    id:'throughput', name:'Throughput', icon:'📦', units:[
+      {name:'Cajas/hora',    sym:'caj/h',   factor:1},
+      {name:'Cajas/minuto',  sym:'caj/min', factor:60},
+      {name:'Cajas/segundo', sym:'caj/s',   factor:3600},
+      {name:'Cajas/turno 8h',sym:'caj/8h',  factor:1/8},
+      {name:'Cajas/turno 12h',sym:'caj/12h',factor:1/12},
+      {name:'Prendas/hora',  sym:'prenda/h',factor:null, special:'prendas_hora'},
+      {name:'seg/caja',      sym:'s/caj',   factor:null, special:'seg_caja'},
+    ]
+  },
+  {
+    id:'temperatura', name:'Temperatura', icon:'🌡️', units:[
+      {name:'Celsius',    sym:'°C', factor:null, special:'temp_c'},
+      {name:'Fahrenheit', sym:'°F', factor:null, special:'temp_f'},
+      {name:'Kelvin',     sym:'K',  factor:null, special:'temp_k'},
+    ]
+  },
+  {
+    id:'area', name:'Área', icon:'▭', units:[
+      {name:'m²',   sym:'m²',   factor:1},
+      {name:'cm²',  sym:'cm²',  factor:0.0001},
+      {name:'km²',  sym:'km²',  factor:1000000},
+      {name:'ha',   sym:'ha',   factor:10000},
+      {name:'ft²',  sym:'ft²',  factor:0.09290304},
+      {name:'in²',  sym:'in²',  factor:0.00064516},
+      {name:'acres',sym:'ac',   factor:4046.856},
+    ]
+  },
+  {
+    id:'volumen', name:'Volumen', icon:'🧊', units:[
+      {name:'Litros',       sym:'L',   factor:1},
+      {name:'Mililitros',   sym:'mL',  factor:0.001},
+      {name:'m³',           sym:'m³',  factor:1000},
+      {name:'cm³',          sym:'cm³', factor:0.001},
+      {name:'Galones (US)', sym:'gal', factor:3.785411784},
+      {name:'Galones (UK)', sym:'gal UK',factor:4.54609},
+      {name:'Fl. oz (US)',  sym:'fl oz',factor:0.029573529},
+      {name:'Pintas (US)',  sym:'pt',  factor:0.473176473},
+    ]
+  },
+  {
+    id:'presion', name:'Presión', icon:'🔵', units:[
+      {name:'Pascal',      sym:'Pa',   factor:1},
+      {name:'Kilopascal',  sym:'kPa',  factor:1000},
+      {name:'Bar',         sym:'bar',  factor:100000},
+      {name:'Milibar',     sym:'mbar', factor:100},
+      {name:'PSI',         sym:'psi',  factor:6894.757},
+      {name:'Atm',         sym:'atm',  factor:101325},
+      {name:'mmHg',        sym:'mmHg', factor:133.322},
+    ]
+  },
+  {
+    id:'energia', name:'Energía', icon:'⚡', units:[
+      {name:'Julios',      sym:'J',    factor:1},
+      {name:'Kilojulios',  sym:'kJ',   factor:1000},
+      {name:'Calorías',    sym:'cal',  factor:4.184},
+      {name:'Kcalorías',   sym:'kcal', factor:4184},
+      {name:'Wh',          sym:'Wh',   factor:3600},
+      {name:'kWh',         sym:'kWh',  factor:3600000},
+      {name:'BTU',         sym:'BTU',  factor:1055.06},
+    ]
+  },
+  {
+    id:'potencia', name:'Potencia', icon:'🔋', units:[
+      {name:'Vatios',      sym:'W',    factor:1},
+      {name:'Kilovatios',  sym:'kW',   factor:1000},
+      {name:'Megavatios',  sym:'MW',   factor:1000000},
+      {name:'CV',          sym:'CV',   factor:735.499},
+      {name:'HP',          sym:'HP',   factor:745.7},
+      {name:'BTU/h',       sym:'BTU/h',factor:0.293071},
+    ]
+  },
+  {
+    id:'tiempo', name:'Tiempo', icon:'⏱', units:[
+      {name:'Segundos',    sym:'s',    factor:1},
+      {name:'Minutos',     sym:'min',  factor:60},
+      {name:'Horas',       sym:'h',    factor:3600},
+      {name:'Días',        sym:'d',    factor:86400},
+      {name:'Semanas',     sym:'sem',  factor:604800},
+      {name:'Milisegundos',sym:'ms',   factor:0.001},
+    ]
+  },
+  {
+    id:'datos', name:'Datos', icon:'💾', units:[
+      {name:'Bytes',      sym:'B',   factor:1},
+      {name:'Kilobytes',  sym:'KB',  factor:1024},
+      {name:'Megabytes',  sym:'MB',  factor:1048576},
+      {name:'Gigabytes',  sym:'GB',  factor:1073741824},
+      {name:'Terabytes',  sym:'TB',  factor:1099511627776},
+      {name:'Bits',       sym:'bit', factor:0.125},
+      {name:'Kbits',      sym:'Kbit',factor:128},
+      {name:'Mbits',      sym:'Mbit',factor:131072},
+    ]
+  },
+];
+
+// ── STATE ────────────────────────────────────────────────────────
+var activeCat = 0;
+var values = {};
+var prendasPorCaja = null; // asked once per throughput session
+
+// ── INIT ─────────────────────────────────────────────────────────
+function init(){
+  renderCatBar();
+  renderConverter();
+  renderTallas();
+}
+
+function goTab(i){
+  document.getElementById('scrConv').classList.toggle('active',i===0);
+  document.getElementById('scrTallas').classList.toggle('active',i===1);
+  document.getElementById('tab0').classList.toggle('active',i===0);
+  document.getElementById('tab1').classList.toggle('active',i===1);
+}
+
+// ── CATEGORY BAR ─────────────────────────────────────────────────
+function renderCatBar(){
+  var bar = document.getElementById('catBar');
+  bar.innerHTML = CATS.map(function(c,i){
+    return '<button class="cat-pill'+(i===activeCat?' active':'')+'" onclick="selectCat('+i+')">'
+      +c.icon+' '+c.name+'</button>';
+  }).join('');
+}
+
+function selectCat(i){
+  activeCat = i;
+  if(CATS[i].id !== 'throughput') prendasPorCaja = null;
+  renderCatBar();
+  renderConverter();
+  var pills = document.querySelectorAll('.cat-pill');
+  if(pills[i]) pills[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+
+// ── CONVERTER ────────────────────────────────────────────────────
+var PACE_SPECIALS = {'pace_km':true,'pace_100m':true,'pace_mi':true};
+
+function isPace(u){ return u.special && PACE_SPECIALS[u.special]; }
+function isPrendas(u){ return u.special && u.special==='prendas_hora'; }
+
+function renderConverter(){
+  var cat = CATS[activeCat];
+  var scroll = document.getElementById('convScroll');
+  var catVals = values[cat.id] || {};
+
+  var html = '<div class="conv-card">'
+    +'<div class="conv-header">'
+    +'<div class="conv-cat">'+cat.icon+' Conversión</div>'
+    +'<div class="conv-name">'+cat.name+'</div>'
+    +'</div>';
+
+  // Prendas/hora banner if needed
+  if(cat.id==='throughput' && prendasPorCaja===null){
+    html += '<div style="background:rgba(10,132,255,0.12);border-bottom:.5px solid var(--sep);padding:12px 16px;display:flex;align-items:center;gap:10px">'
+      +'<div style="flex:1;font-size:13px;color:var(--t2)">Prendas por caja</div>'
+      +'<input id="ppcInput" type="number" inputmode="decimal" placeholder="ej. 12" '
+      +'style="width:80px;background:var(--bg2);border:1px solid var(--sep);border-radius:8px;padding:7px 10px;font-size:15px;color:#fff;text-align:right;outline:none;font-family:inherit" '
+      +'onblur="setPPC(this.value)" onkeydown="if(event.key===\'Enter\'){this.blur();}">'
+      +'</div>';
+  } else if(cat.id==='throughput' && prendasPorCaja!==null){
+    html += '<div style="background:rgba(48,209,88,0.10);border-bottom:.5px solid var(--sep);padding:10px 16px;display:flex;align-items:center;justify-content:space-between">'
+      +'<div style="font-size:13px;color:var(--green)">'+prendasPorCaja+' prendas/caja</div>'
+      +'<button onclick="setPPC(null)" style="background:none;border:none;color:var(--t3);font-size:13px;cursor:pointer">Cambiar</button>'
+      +'</div>';
+  }
+
+  cat.units.forEach(function(u, idx){
+    var val = catVals[idx] !== undefined ? catVals[idx] : '';
+    var isPaceUnit = isPace(u);
+    var isPrendasUnit = isPrendas(u);
+
+    if(isPaceUnit || isPrendasUnit){
+      // Read-only display row — shows MM:SS or prendas value as text
+      html += '<div class="unit-row" id="row-'+idx+'">'
+        +'<div><div class="unit-lbl">'+u.name+'</div><div class="unit-sym">'+u.sym+'</div></div>'
+        +'<div class="unit-input" style="pointer-events:none;color:'+(val?'#fff':'var(--t3)')+'">'+( val || '—' )+'</div>'
+        +'</div>';
+    } else {
+      html += '<div class="unit-row" id="row-'+idx+'">'
+        +'<div><div class="unit-lbl">'+u.name+'</div><div class="unit-sym">'+u.sym+'</div></div>'
+        +'<input class="unit-input" type="number" inputmode="decimal" placeholder="—" '
+        +'value="'+escVal(val)+'" '
+        +'data-idx="'+idx+'" '
+        +'oninput="onInput(this,'+idx+')" '
+        +'onfocus="onFocus('+idx+')">'
+        +'</div>';
+    }
+  });
+
+  html += '</div>';
+  if(cat.id==='velocidad'){
+    html += '<div style="font-size:12px;color:var(--t3);padding:0 4px 8px;line-height:1.6">'
+      +'Los ritmos (min/km, min/100m, min/milla) se muestran en formato MM:SS.'
+      +'</div>';
+  }
+  scroll.innerHTML = html;
+}
+
+function setPPC(val){
+  if(val===null){
+    prendasPorCaja=null;
+    values['throughput']={};
+    renderConverter();
+    return;
+  }
+  var n = parseFloat(val);
+  if(isNaN(n)||n<=0){ prendasPorCaja=null; return; }
+  prendasPorCaja = n;
+  // Don't re-render — just update the prendas/hora display row if it exists
+  updatePrendasRow();
+}
+
+function updatePrendasRow(){
+  var cat = CATS[activeCat];
+  if(!cat||cat.id!=='throughput') return;
+  var catVals = values['throughput']||{};
+  // Find prendas_hora unit index
+  var pIdx = -1;
+  cat.units.forEach(function(u,i){ if(u.special==='prendas_hora') pIdx=i; });
+  if(pIdx<0) return;
+  // Recalculate from any filled base unit
+  var baseVal = null;
+  cat.units.forEach(function(u,idx){
+    if(baseVal!==null||u.special==='prendas_hora') return;
+    var v = catVals[idx];
+    if(v!==undefined&&v!==''&&v!=='—'){
+      var num=parseFloat(v);
+      if(!isNaN(num)) baseVal=toBase(num,u,cat.id);
+    }
+  });
+  var div = document.querySelector('#row-'+pIdx+' .unit-input');
+  if(!div) return;
+  if(baseVal!==null&&prendasPorCaja>0){
+    var ph = baseVal * prendasPorCaja;
+    div.textContent = formatNum(ph);
+    div.style.color = '#fff';
+  } else {
+    div.textContent = '—';
+    div.style.color = 'var(--t3)';
+  }
+}
+
+function escVal(v){ return String(v).replace(/"/g,'&quot;'); }
+
+function onFocus(idx){
+  document.querySelectorAll('.unit-row').forEach(function(r){ r.classList.remove('active-row'); });
+  var row = document.getElementById('row-'+idx);
+  if(row) row.classList.add('active-row');
+}
+
+function onInput(el, fromIdx){
+  var cat = CATS[activeCat];
+  var raw = el.value.trim();
+  if(raw===''){ clearAll(); return; }
+  var num = parseFloat(raw.replace(',','.'));
+  if(isNaN(num)){ return; }
+
+  var catVals = {};
+  var fromUnit = cat.units[fromIdx];
+  var baseVal = toBase(num, fromUnit, cat.id);
+
+  cat.units.forEach(function(u, idx){
+    if(idx===fromIdx){ catVals[idx]=raw; return; }
+    var converted = fromBase(baseVal, u, cat.id);
+    // pace units: store MM:SS string
+    if(isPace(u)){
+      catVals[idx] = converted > 0 ? toMMSS(converted) : '';
+    } else if(isPrendas(u)){
+      // prendas/hora = cajas/hora * prendas/caja
+      if(prendasPorCaja && prendasPorCaja > 0){
+        var cajasH = baseVal; // base is cajas/hora
+        catVals[idx] = formatNum(cajasH * prendasPorCaja);
+      } else {
+        catVals[idx] = '—';
+      }
+    } else {
+      catVals[idx] = formatNum(converted);
+    }
+  });
+
+  values[cat.id] = catVals;
+
+  // Update all other fields
+  cat.units.forEach(function(u, idx){
+    if(idx===fromIdx) return;
+    var isPaceUnit = isPace(u);
+    var isPrendasUnit = isPrendas(u);
+    if(isPaceUnit || isPrendasUnit){
+      // These are read-only divs
+      var div = document.querySelector('#row-'+idx+' .unit-input');
+      if(div){ div.textContent = catVals[idx]||'—'; div.style.color=catVals[idx]?'#fff':'var(--t3)'; }
+    } else {
+      var inp = document.querySelector('[data-idx="'+idx+'"]');
+      if(inp) inp.value = catVals[idx];
+    }
+  });
+}
+
+function clearAll(){
+  var cat = CATS[activeCat];
+  values[cat.id] = {};
+  cat.units.forEach(function(u,idx){
+    if(isPace(u)||isPrendas(u)){
+      var div = document.querySelector('#row-'+idx+' .unit-input');
+      if(div){ div.textContent='—'; div.style.color='var(--t3)'; }
+    } else {
+      var inp = document.querySelector('[data-idx="'+idx+'"]');
+      if(inp) inp.value='';
+    }
+  });
+}
+
+// ── CONVERSION LOGIC ─────────────────────────────────────────────
+function toBase(val, unit, catId){
+  if(catId==='temperatura') return toKelvin(val, unit.special);
+  if(unit.special==='pace_km')   return val>0 ? 1000/val/60 : 0;
+  if(unit.special==='pace_100m') return val>0 ? 100/val/60 : 0;
+  if(unit.special==='pace_mi')   return val>0 ? 1609.344/val/60 : 0;
+  if(unit.special==='seg_caja')  return val>0 ? 3600/val : 0;
+  if(unit.special==='prendas_hora') return prendasPorCaja>0 ? val/prendasPorCaja : 0; // -> cajas/h
+  return val * unit.factor;
+}
+
+function fromBase(base, unit, catId){
+  if(catId==='temperatura') return fromKelvin(base, unit.special);
+  if(unit.special==='pace_km')   return base>0 ? 1000/base/60 : 0;   // m/s -> min/km (decimal)
+  if(unit.special==='pace_100m') return base>0 ? 100/base/60 : 0;
+  if(unit.special==='pace_mi')   return base>0 ? 1609.344/base/60 : 0;
+  if(unit.special==='seg_caja')  return base>0 ? 3600/base : 0;
+  if(unit.special==='prendas_hora') return base * (prendasPorCaja||0);
+  return base / unit.factor;
+}
+
+// Convert decimal minutes to MM:SS string — e.g. 4.5 -> "4:30"
+function toMMSS(decimalMinutes){
+  if(!isFinite(decimalMinutes)||decimalMinutes<=0) return '';
+  var totalSec = Math.round(decimalMinutes * 60);
+  var m = Math.floor(totalSec / 60);
+  var s = totalSec % 60;
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function toKelvin(val, special){
+  if(special==='temp_c') return val + 273.15;
+  if(special==='temp_f') return (val - 32) * 5/9 + 273.15;
+  if(special==='temp_k') return val;
+  return val;
+}
+function fromKelvin(k, special){
+  if(special==='temp_c') return k - 273.15;
+  if(special==='temp_f') return (k - 273.15) * 9/5 + 32;
+  if(special==='temp_k') return k;
+  return k;
+}
+
+function formatNum(n){
+  if(n===null||n===undefined||isNaN(n)) return '';
+  if(Math.abs(n)===0) return '0';
+  if(Math.abs(n)>=0.001 && Math.abs(n)<1e9){
+    // Use up to 6 significant figures
+    var s = parseFloat(n.toPrecision(6));
+    return String(s);
+  }
+  return n.toExponential(4);
+}
+
+// ── TALLAS INDITEX ───────────────────────────────────────────────
+function renderTallas(){
+  var scroll = document.getElementById('tallasScroll');
+  var html = '';
+
+  // ── MUJER ──
+  html += sizeSection('👗 Mujer — Ropa superior (Zara, Bershka, Pull&Bear, Stradivarius)',
+    ['ES/EU','FR','IT','UK','US/CA','XS-XL'],
+    [
+      ['32','34','34','6','2','XXS'],
+      ['34','36','36','8','4','XS'],
+      ['36','38','38','10','6','S'],
+      ['38','40','40','12','8','M'],
+      ['40','42','42','14','10','L'],
+      ['42','44','44','16','12','XL'],
+      ['44','46','46','18','14','XXL'],
+      ['46','48','48','20','16','XXXL'],
+    ], 6
+  );
+
+  html += sizeSection('👖 Mujer — Pantalón (talla ES)',
+    ['ES','FR','IT','UK','US','Cintura (cm)','Cintura (in)'],
+    [
+      ['32','34','34','6','2','60-62','23-24'],
+      ['34','36','36','8','4','63-65','25'],
+      ['36','38','38','10','6','66-68','26'],
+      ['38','40','40','12','8','69-71','27'],
+      ['40','42','42','14','10','72-74','28'],
+      ['42','44','44','16','12','75-77','29-30'],
+      ['44','46','46','18','14','78-80','31'],
+      ['46','48','48','20','16','81-84','32'],
+    ], 7
+  );
+
+  html += sizeSection('👔 Hombre — Ropa superior',
+    ['ES/EU','FR','IT','UK','US','XS-XL'],
+    [
+      ['44','44','44','34','34','XS'],
+      ['46','46','46','36','36','S'],
+      ['48','48','48','38','38','M'],
+      ['50','50','50','40','40','L'],
+      ['52','52','52','42','42','XL'],
+      ['54','54','54','44','44','XXL'],
+      ['56','56','56','46','46','XXXL'],
+    ], 6
+  );
+
+  html += sizeSection('👖 Hombre — Pantalón',
+    ['ES/Cintura','UK/US','FR','Cintura (cm)','Cintura (in)','Largo (in)'],
+    [
+      ['38','28','38','71-73','28','28-30'],
+      ['40','30','40','76-78','30','30-32'],
+      ['42','32','42','81-83','32','30-32'],
+      ['44','34','44','86-88','34','32-34'],
+      ['46','36','46','91-93','36','32-34'],
+      ['48','38','48','97-99','38','32-34'],
+      ['50','40','50','102-104','40','34'],
+    ], 6
+  );
+
+  html += sizeSection('👶 Niño — Por edad/altura',
+    ['Edad','Altura (cm)','ES/EU','UK','US','XS-XL'],
+    [
+      ['3-4','98-104','3-4A','3-4Y','3T-4T','—'],
+      ['4-5','104-110','4-5A','4-5Y','4T-5T','—'],
+      ['5-6','110-116','5-6A','5-6Y','5-6','XS'],
+      ['6-7','116-122','6-7A','6-7Y','6-7','XS'],
+      ['7-8','122-128','7-8A','7-8Y','7-8','S'],
+      ['8-9','128-134','8-9A','8-9Y','8-9','S'],
+      ['9-10','134-140','9-10A','9-10Y','9-10','M'],
+      ['10-11','140-146','10-11A','10-11Y','10-11','M'],
+      ['11-12','146-152','11-12A','11-12Y','11-12','L'],
+      ['12-13','152-158','12-13A','12-13Y','12-13','L'],
+      ['13-14','158-164','13-14A','13-14Y','13-14','XL'],
+    ], 6
+  );
+
+  html += sizeSection('👟 Calzado — Mujer',
+    ['ES/EU','UK','US','cm'],
+    [
+      ['35','2.5','5','22.0'],
+      ['36','3.5','6','22.5'],
+      ['37','4','6.5','23.5'],
+      ['38','5','7.5','24.0'],
+      ['39','6','8.5','24.5'],
+      ['40','6.5','9','25.0'],
+      ['41','7.5','10','26.0'],
+      ['42','8','10.5','26.5'],
+    ], 4
+  );
+
+  html += sizeSection('👟 Calzado — Hombre',
+    ['ES/EU','UK','US','cm'],
+    [
+      ['39','6','7','25.0'],
+      ['40','6.5','7.5','25.5'],
+      ['41','7','8','26.0'],
+      ['42','8','9','27.0'],
+      ['43','9','10','27.5'],
+      ['44','9.5','10.5','28.0'],
+      ['45','10.5','11.5','29.0'],
+      ['46','11','12','29.5'],
+      ['47','12','13','30.5'],
+    ], 4
+  );
+
+  html += sizeSection('👶 Calzado — Niño',
+    ['ES/EU','UK','US','cm'],
+    [
+      ['19','3','4','11.5'],
+      ['20','4','5','12.5'],
+      ['21','4.5','5.5','13.0'],
+      ['22','5','6','13.5'],
+      ['23','6','7','14.5'],
+      ['24','7','8','15.0'],
+      ['25','7.5','8.5','15.5'],
+      ['26','8','9','16.5'],
+      ['27','9','10','17.0'],
+      ['28','10','11','17.5'],
+      ['29','11','12','18.5'],
+      ['30','12','13','19.0'],
+      ['31','12.5','13.5','19.5'],
+      ['32','1','1','20.5'],
+      ['33','1.5','2','21.0'],
+      ['34','2','3','21.5'],
+      ['35','3','4','22.0'],
+    ], 4
+  );
+
+  scroll.innerHTML = html;
+}
+
+function sizeSection(title, headers, rows, cols){
+  var colW = Math.floor(100/headers.length);
+  var gridStyle = 'grid-template-columns:repeat('+headers.length+',1fr)';
+  var html = '<div class="size-section">'
+    +'<div class="size-title">'+title+'</div>'
+    +'<div class="size-table">'
+    +'<div class="size-row hdr" style="'+gridStyle+'">'
+    +headers.map(function(h){ return '<div class="size-cell hdr-cell">'+h+'</div>'; }).join('')
+    +'</div>';
+  rows.forEach(function(row){
+    html += '<div class="size-row" style="'+gridStyle+'">'
+      +row.map(function(cell,i){
+        return '<div class="size-cell'+(i===cols?' hl':'')+'">'+cell+'</div>';
+      }).join('')
+      +'</div>';
+  });
+  html += '</div></div>';
+  return html;
+}
+
+init();
+</script>
+</body>
+</html>
